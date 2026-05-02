@@ -1,0 +1,25 @@
+M3 — DEPLOYMENT METRICS (for R2 of report)
+
+Model: int8 quantized MLP (3 features → 64 → 32 → 5 classes)
+Hardware: Arduino Nano 33 BLE Sense (Cortex-M4F @ 64 MHz)
+Library: Chirale_TensorFlowLite v2.0.0 (TFLite Micro port)
+
+DEPLOYMENT METRICS:
+  Model size (.tflite):    7,680 bytes (7.50 KB)
+  Tensor arena used:       1,012 bytes (1.00 KB)
+  Tensor arena allocated:  8,192 bytes (8.00 KB)
+  Total sketch flash:      354,448 bytes (36% of 983 KB)
+  Static RAM (globals):    60,176 bytes (22% of 256 KB)
+  Latency:                 [TODO: measure with micros() benchmark]
+
+QUANTIZATION DETAILS (on-device, from Serial output):
+  Input scale:  0.030715, zero_point: -60
+  Output scale: 0.003906, zero_point: -128
+
+OPTIMIZATION (R3 — quantization):
+  Float32 model size: 11.81 KB
+  Int8 model size:    7.50 KB
+  Size reduction:     36.5%
+  Sklearn accuracy:   98.47%
+  Int8 accuracy:      96.17%
+  Accuracy delta:    -2.30%

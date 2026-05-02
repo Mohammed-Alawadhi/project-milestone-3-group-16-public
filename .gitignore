@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Arduino build artifacts
+*.elf
+*.hex
+build/
+
+# Local-only data (data.zip is canonical)
+m3_audio_collection/data/
+
+# OS junk
+Thumbs.db

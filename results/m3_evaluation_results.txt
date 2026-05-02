@@ -1,0 +1,63 @@
+
+═══════════════════════════════════════════════════════════════════
+M3 OFFLINE EVALUATION RESULTS
+═══════════════════════════════════════════════════════════════════
+
+Model: int8 quantized MLP (deployed on Arduino)
+Total clips: 150
+Feature extraction: librosa (same as M2)
+Inference: TFLite int8 (same model running on Arduino)
+
+═══════════════════════════════════════════════════════════════════
+R4 — ON-DEVICE LIVE ACCURACY (Mohammed, controlled)
+═══════════════════════════════════════════════════════════════════
+n=100
+Overall accuracy:   59.00%
+Macro F1:           0.4588
+Weighted F1:        0.4588
+
+Per-class F1:
+  Quiet:    0.9302
+  Normal:   0.7755
+  Loud:     0.5882
+  Mumbled:  0.0000
+  Noisy:    0.0000
+
+Confusion matrix (rows=True, cols=Pred):
+[[20  0  0  0  0]
+ [ 1 19  0  0  0]
+ [ 0  0 20  0  0]
+ [ 2 10  8  0  0]
+ [ 0  0 20  0  0]]
+
+═══════════════════════════════════════════════════════════════════
+R5 — ROBUSTNESS TEST (Alreem, new user)
+═══════════════════════════════════════════════════════════════════
+n=50
+Overall accuracy:   60.00%
+Macro F1:           0.4670
+Weighted F1:        0.4670
+
+Per-class F1:
+  Quiet:    1.0000
+  Normal:   0.6452
+  Loud:     0.6897
+  Mumbled:  0.0000
+  Noisy:    0.0000
+
+Confusion matrix (rows=True, cols=Pred):
+[[10  0  0  0  0]
+ [ 0 10  0  0  0]
+ [ 0  0 10  0  0]
+ [ 0 10  0  0  0]
+ [ 0  1  9  0  0]]
+
+═══════════════════════════════════════════════════════════════════
+DOMAIN GAP ANALYSIS
+═══════════════════════════════════════════════════════════════════
+Offline test set (M3 int8):       96.17%
+On-device controlled (Mohammed):  59.00%
+On-device robustness (Alreem):    60.00%
+
+Gap (controlled vs offline):      +37.17 pp
+Gap (robustness vs controlled):   -1.00 pp
